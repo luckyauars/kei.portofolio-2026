@@ -7,7 +7,7 @@
     <title>Lucky Aulia Arisdi | Portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./assets/vendor/animate-css/animate.min.css">
-    <link rel="stylesheet" href="./assets/css/style.css?v=2">
+    <link rel="stylesheet" href="./assets/css/style.css?v=3">
 </head>
 
 <body>
@@ -19,6 +19,7 @@
 
     <nav class="navbar" aria-label="Navigasi portofolio">
         <div class="container">
+            <a href="#home" class="nav-brand">Lucky Aulia Arisdi</a>
             <ul class="nav-links">
                 <li><a href="#about">About Me</a></li>
                 <li><a href="#experience">Experience</a></li>
@@ -31,41 +32,36 @@
     <main class="container content-wrapper">
         <header id="home" class="home-hero">
             <div class="hero-content">
+                <p class="hero-role animate__animated animate__fadeIn">Junior Web &amp; Application Developer</p>
                 <h1 class="hero-title animate__animated animate__fadeInUp">Lucky Aulia Arisdi</h1>
-                <a href="#work" class="btn hero-btn animate__animated animate__fadeIn">Lihat Proyek</a>
+                <p class="hero-summary animate__animated animate__fadeIn">Saya mengembangkan ERP, CRM, dan aplikasi web.</p>
+                <a href="#work" class="hero-btn animate__animated animate__fadeIn">
+                    Lihat Proyek <span aria-hidden="true">↓</span>
+                </a>
+            </div>
+            <div class="hero-portrait animate__animated animate__fadeIn">
+                <img src="./assets/profile-hero.webp" width="900" height="772" alt="Foto Lucky Aulia Arisdi"
+                    fetchpriority="high">
             </div>
         </header>
 
         <section id="about" class="portfolio-section" aria-labelledby="about-heading">
             <h2 id="about-heading" data-animate="animate__fadeInUp">About Me</h2>
-            <div data-animate="motion-rise"
-                style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 8px;">
-
-                <!-- Profile & Bio Wrapper -->
-                <div style="display: flex; align-items: flex-start; gap: 2rem; flex-wrap: wrap;">
-                    <!-- Profile Photo -->
-                    <div style="flex-shrink: 0; text-align: center; width: 100%; max-width: 180px; margin: 0 auto;">
-                        <img src="./assets/profile-3.png" alt="Profile Photo"
-                            style="width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 3px solid var(--highlight); box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
-                    </div>
-
-                    <div style="flex: 1 1 300px; min-width: 0;">
-                        <h3 style="margin-bottom: 1rem; line-height: 1.4;">
-                            Junior Web &amp; Application Developer | Software Engineering
-                        </h3>
-                        <p style="margin-bottom: 1rem; line-height: 1.8;">
-                            Saya Lucky Aulia Arisdi. Saya membuat aplikasi web untuk membantu pekerjaan
-                            sehari-hari di perusahaan.
-                        </p>
-                        <p style="margin-bottom: 1rem; line-height: 1.8;">
-                            Fokus saya saat ini ERP dan CRM. Saya juga pernah mengerjakan aplikasi untuk BPR
-                            dan koperasi, dashboard keuangan, dan otomasi data.
-                        </p>
-                        <p style="margin-bottom: 1rem; line-height: 1.8;">
-                            Sebelum membuat fitur, saya membahas kebutuhan pengguna dengan tim. Saya juga
-                            menangani integrasi lewat REST API dan pemeliharaan server.
-                        </p>
-                    </div>
+            <div class="about-card" data-animate="motion-rise">
+                <div class="about-copy">
+                    <h3>Junior Web &amp; Application Developer | Software Engineering</h3>
+                    <p>
+                        Saya Lucky Aulia Arisdi. Saya membuat aplikasi web untuk membantu pekerjaan
+                        sehari-hari di perusahaan.
+                    </p>
+                    <p>
+                        Fokus saya saat ini ERP dan CRM. Saya juga pernah mengerjakan aplikasi untuk BPR
+                        dan koperasi, dashboard keuangan, dan otomasi data.
+                    </p>
+                    <p>
+                        Sebelum membuat fitur, saya membahas kebutuhan pengguna dengan tim. Saya juga
+                        menangani integrasi lewat REST API dan pemeliharaan server.
+                    </p>
                 </div>
 
                 <!-- Skills Section (Full Width) -->
