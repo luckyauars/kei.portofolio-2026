@@ -4,7 +4,6 @@
     --accent-color: #d6d6d6;
     --text-color: #f0f0f0;
     --highlight: #b0a8a0;
-    --hero-accent: #edc694;
     --font-main: 'Inter', sans-serif;
 }
 
@@ -61,7 +60,7 @@ ul {
 
 .nav-brand:hover,
 .nav-brand:focus-visible {
-    color: var(--hero-accent);
+    text-decoration: underline;
 }
 
 .nav-links {
@@ -86,7 +85,7 @@ ul {
 .nav-links a:hover,
 .nav-links a:focus-visible {
     opacity: 1;
-    color: var(--hero-accent);
+    color: #fff;
 }
 
 .nav-links a::after {
@@ -138,7 +137,7 @@ ul {
     background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%);
     border-radius: 50%;
     filter: blur(30px);
-    opacity: 0.28;
+    opacity: 0.13;
     animation: cloudDrift 14s ease-in-out infinite alternate;
     transition: transform 0.35s ease-out;
 }
@@ -184,60 +183,46 @@ ul {
 
 /* Hero Section */
 .home-hero {
-    --animate-duration: 0.72s;
+    --animate-duration: 0.5s;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    grid-template-columns: clamp(9rem, 17vw, 12rem) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(2rem, 7vw, 6rem);
-    padding: clamp(2.75rem, 7vw, 5.25rem) 1rem clamp(3.5rem, 7vw, 5.75rem) 0;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    padding-block: clamp(2.25rem, 6vw, 4.5rem);
 }
 
-.hero-role {
-    margin: 0 0 1rem;
-    color: var(--hero-accent);
-    font-size: clamp(0.875rem, 1.5vw, 1.05rem);
-    font-weight: 600;
+.hero-content {
+    grid-column: 2;
+    grid-row: 1;
 }
 
 .hero-title {
-    max-width: 12ch;
-    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
     font-weight: 700;
-    line-height: 0.99;
-    letter-spacing: -0.055em;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
     margin: 0;
-    color: #fff9f1;
+    color: #fff;
 }
 
-.hero-summary {
-    margin: 1.25rem 0 1.75rem;
+.hero-role {
+    margin: 0.65rem 0 1rem;
     color: var(--accent-color);
-    font-size: clamp(1rem, 1.6vw, 1.2rem);
-    animation-delay: 0.12s;
+    font-size: clamp(0.95rem, 1.65vw, 1.15rem);
 }
 
 .hero-portrait {
-    position: relative;
-    isolation: isolate;
-    animation-delay: 0.12s;
-}
-
-.hero-portrait::before {
-    content: '';
-    position: absolute;
-    inset: 0.85rem -0.85rem -0.85rem 0.85rem;
-    z-index: -1;
-    border: 1px solid rgba(237, 198, 148, 0.48);
-    border-radius: 1.25rem;
+    grid-column: 1;
+    grid-row: 1;
 }
 
 .hero-portrait img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 5 / 5.4;
+    aspect-ratio: 1;
     object-fit: cover;
-    border-radius: 1.25rem;
+    border-radius: 0.5rem;
 }
 
 .about-card {
@@ -265,24 +250,17 @@ h2 {
     display: inline-block;
 }
 
-.hero-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.75rem 1.25rem;
-    font-size: 1rem;
-    border-radius: 0.55rem;
-    background: var(--hero-accent);
-    transition: transform 0.25s ease, background-color 0.25s ease;
-    color: #231a11;
-    font-weight: 700;
-    animation-delay: 0.24s;
+.hero-link {
+    display: inline-block;
+    padding-block: 0.5rem;
+    text-decoration: underline;
+    text-decoration-color: var(--highlight);
+    text-underline-offset: 0.3em;
 }
 
-.hero-btn:hover,
-.hero-btn:focus-visible {
-    background: #ffdbac;
-    transform: translateY(-3px);
+.hero-link:hover,
+.hero-link:focus-visible {
+    text-decoration-color: currentColor;
 }
 
 /* Cards */
@@ -352,11 +330,6 @@ footer a:hover {
         display: none;
     }
 
-    .home-hero {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
-        padding-right: 0.85rem;
-    }
-
     h2 {
         font-size: 1.6rem;
     }
@@ -365,11 +338,16 @@ footer a:hover {
 @media (max-width: 560px) {
     .home-hero {
         grid-template-columns: minmax(0, 1fr);
-        gap: 2rem;
+        gap: 1.25rem;
+    }
+
+    .hero-content,
+    .hero-portrait {
+        grid-area: auto;
     }
 
     .hero-portrait {
-        width: min(75%, 15rem);
+        width: min(50%, 8.5rem);
     }
 }
 
@@ -415,13 +393,11 @@ footer a:hover {
     }
 
     .nav-links a::after,
-    .hero-btn,
+    .hero-link,
     .card {
         transition: none;
     }
 
-    .hero-btn:hover,
-    .hero-btn:focus-visible,
     .card:hover,
     .card:focus-within {
         transform: none;
