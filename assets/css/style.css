@@ -7,6 +7,10 @@
     --font-main: 'Inter', sans-serif;
 }
 
+html {
+    scroll-padding-top: 5rem;
+}
+
 body {
     margin: 0;
     padding: 0;
@@ -14,7 +18,7 @@ body {
     background-color: var(--primary-color);
     color: var(--text-color);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 a {
@@ -35,47 +39,37 @@ ul {
 }
 
 .navbar {
-    background: transparent;
-    padding: 2rem 0;
-    position: absolute;
-    width: 100%;
+    background: var(--primary-color);
+    position: sticky;
     top: 0;
-    z-index: 1000;
-    border-bottom: none;
-    pointer-events: none;
-}
-
-.navbar .container {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    pointer-events: none;
-}
-
-/* Hide Logo if not needed or make subtle */
-.logo {
-    display: none;
+    z-index: 20;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .nav-links {
     display: flex;
-    gap: 3rem;
-    pointer-events: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem clamp(0.75rem, 4vw, 3rem);
+    margin: 0;
+    padding: 0.5rem 0;
 }
 
 .nav-links a {
+    display: inline-block;
+    padding: 0.65rem 0;
     font-weight: 400;
-    font-size: 1rem;
+    font-size: clamp(0.875rem, 2.5vw, 1rem);
     opacity: 0.9;
     color: #dedede;
-    text-transform: capitalize;
 }
 
 .nav-links a:hover,
-.nav-links a.active {
+.nav-links a:focus-visible {
     opacity: 1;
     color: #fff;
-    border-bottom: 1px solid #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
 }
 
 /* Cloud Animation */
@@ -138,74 +132,35 @@ ul {
 }
 
 /* Content */
-.content-wrapper {
-    padding-top: 0;
-    min-height: 100vh;
-    animation: fadeIn 1s ease-in;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.portfolio-section {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: clamp(2rem, 6vw, 4rem) 0;
 }
 
 /* Hero Section */
 .home-hero {
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    min-height: clamp(16rem, 46vh, 29rem);
+    display: grid;
+    place-items: center;
     text-align: center;
-    position: relative;
-    z-index: 2;
 }
 
 .hero-title {
-    font-size: 3.5rem;
+    font-size: clamp(2.25rem, 7vw, 4.5rem);
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 3px;
+    line-height: 1.1;
     margin: 0;
     color: #fff;
     text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
-.hero-subtitle {
-    font-size: 1.2rem;
-    color: #e0e1dd;
-    margin: 1rem 0 2.5rem 0;
-    font-weight: 300;
-    letter-spacing: 2px;
-}
-
 /* Headings */
-h1 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    color: #fff;
-}
-
 h2 {
     font-size: 2rem;
     border-bottom: 2px solid var(--highlight);
     padding-bottom: 0.5rem;
-    margin-bottom: 2rem;
+    margin: 0 0 2rem;
     display: inline-block;
-    position: relative;
-    z-index: 10;
-    cursor: pointer;
-}
-
-h2 a:hover {
-    color: #fff;
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
 }
 
 /* Buttons */
@@ -255,6 +210,7 @@ h2 a:hover {
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.05);
     transition: transform 0.3s;
+    overflow-wrap: anywhere;
 }
 
 .card:hover {
@@ -283,9 +239,13 @@ h2 a:hover {
 footer {
     text-align: center;
     padding: 2rem 0;
-    margin-top: 3rem;
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--accent-color);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
     font-size: 0.9rem;
+}
+
+footer a:hover {
+    text-decoration: underline;
 }
 
 /* Mobile Responsiveness */
@@ -294,37 +254,34 @@ footer {
         padding: 0 15px;
     }
 
-    /* Reduce Hero Text Sizes */
-    .hero-title {
-        font-size: 2.2rem;
-        letter-spacing: 1px;
-    }
-
-    .hero-subtitle {
-        font-size: 1rem;
-        margin: 1rem 0 2rem 0;
-    }
-
     .hero-btn {
         padding: 0.6rem 2rem;
         font-size: 0.9rem;
     }
 
-    /* Adjust page headings */
-    h1 {
-        font-size: 2rem;
-    }
-
     h2 {
         font-size: 1.6rem;
     }
+}
 
-    /* Single Page View Spacing */
-    .mobile-container section {
-        padding: 1.5rem 0 !important;
+@media (max-width: 320px) {
+    html {
+        scroll-padding-top: 7rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cloud-bg {
+        animation: none;
     }
 
-    .home-hero {
-        min-height: 80vh;
+    .cloud {
+        display: none;
     }
 }
