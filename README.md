@@ -28,21 +28,6 @@ Saya juga pernah mengerjakan aplikasi untuk BPR dan koperasi, dashboard keuangan
 
 Portofolio ini menampilkan profil, pengalaman kerja, proyek, dan pendidikan dalam satu halaman yang menyesuaikan ukuran layar. Menu kapsul mengarah langsung ke tiap bagian, bersembunyi saat halaman digulir ke bawah, dan muncul saat digulir ke atas. Tombol panah di kanan bawah membawa pengunjung kembali ke bagian pembuka.
 
-Situs ini dibuat dengan HTML, CSS, dan JavaScript, memakai Animate.css untuk efek masuk, dan diterbitkan melalui GitHub Pages dari branch `master`.
-
-| File | Isi |
-| --- | --- |
-| [`index.html`](index.html) | Konten utama portofolio. |
-| [`assets/css/style.css`](assets/css/style.css) | Tata letak, gaya responsif, dan animasi khusus. |
-| [`assets/js/main.js`](assets/js/main.js) | Perilaku menu saat scroll, tombol kembali ke atas, dan pemicu animasi. |
-| [`assets/vendor/animate-css/`](assets/vendor/animate-css/) | Animate.css dan lisensinya. |
-
-Untuk melihat situs secara lokal, jalankan perintah berikut dari folder repositori, lalu buka [localhost:8000](http://localhost:8000).
-
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1
-```
-
 ## Kontak
 
 - [Instagram @lucxy.ars](https://www.instagram.com/lucxy.ars/)
