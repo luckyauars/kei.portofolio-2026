@@ -1,5 +1,14 @@
 const motionAllowed = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
+const backToTop = document.querySelector('.back-to-top');
+function updateBackToTop() {
+    backToTop.classList.toggle('is-visible', window.scrollY > 0);
+}
+
+window.addEventListener('scroll', updateBackToTop, { passive: true });
+window.addEventListener('pageshow', updateBackToTop);
+updateBackToTop();
+
 if (motionAllowed.matches && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {

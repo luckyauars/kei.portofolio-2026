@@ -39,11 +39,17 @@ ul {
 }
 
 .navbar {
-    background: var(--primary-color);
     position: sticky;
-    top: 0;
+    top: 0.75rem;
     z-index: 20;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-sizing: border-box;
+    width: min(54rem, calc(100% - 2rem));
+    margin: 0.75rem auto 0;
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    border-radius: 999px;
+    background: linear-gradient(rgba(255, 255, 255, 0.09), transparent), rgba(28, 25, 23, 0.8);
+    backdrop-filter: blur(18px) saturate(135%);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .navbar .container {
@@ -304,16 +310,37 @@ h2 {
     border-radius: 50%;
 }
 
-footer {
-    text-align: center;
-    padding: 2rem 0;
-    color: var(--accent-color);
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 0.9rem;
+.back-to-top {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 15;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: rgba(28, 25, 23, 0.85);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: 1.35rem;
+    line-height: 1;
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 0.45rem;
+    transition: opacity 0.2s, translate 0.2s, visibility 0.2s, background-color 0.2s;
 }
 
-footer a:hover {
-    text-decoration: underline;
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+    background: var(--secondary-color);
 }
 
 /* Mobile Responsiveness */
@@ -336,6 +363,25 @@ footer a:hover {
 }
 
 @media (max-width: 560px) {
+    .navbar {
+        top: 0.5rem;
+        width: calc(100% - 1rem);
+        margin-top: 0.5rem;
+    }
+
+    .navbar .container {
+        padding-inline: 0.6rem;
+    }
+
+    .nav-links {
+        gap: 0.15rem clamp(0.45rem, 2.75vw, 0.9rem);
+        padding-block: 0.25rem;
+    }
+
+    .nav-links a {
+        font-size: clamp(0.75rem, 3.75vw, 0.875rem);
+    }
+
     .home-hero {
         grid-template-columns: minmax(0, 1fr);
         gap: 1.25rem;
@@ -394,6 +440,7 @@ footer a:hover {
 
     .nav-links a::after,
     .hero-link,
+    .back-to-top,
     .card {
         transition: none;
     }

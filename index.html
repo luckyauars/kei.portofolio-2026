@@ -7,7 +7,7 @@
     <title>Lucky Aulia Arisdi | Portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./assets/vendor/animate-css/animate.min.css">
-    <link rel="stylesheet" href="./assets/css/style.css?v=4">
+    <link rel="stylesheet" href="./assets/css/style.css?v=5">
 </head>
 
 <body>
@@ -30,7 +30,7 @@
     </nav>
 
     <main class="container content-wrapper">
-        <header id="home" class="home-hero">
+        <header id="home" class="home-hero" tabindex="-1">
             <div class="hero-content">
                 <h1 class="hero-title animate__animated motion-rise">Lucky Aulia Arisdi</h1>
                 <p class="hero-role">Junior Web &amp; Application Developer</p>
@@ -307,12 +307,13 @@
             </div>
         </section>
 
-        <footer>
-            <a href="#home">Kembali ke atas ↑</a>
-        </footer>
     </main>
 
-    <script src="./assets/js/main.js?v=2"></script>
+    <a href="#home" class="back-to-top" aria-label="Kembali ke atas">
+        <span aria-hidden="true">↑</span>
+    </a>
+
+    <script src="./assets/js/main.js?v=3"></script>
 </body>
 
 </html>
