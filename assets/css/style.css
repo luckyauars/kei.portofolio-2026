@@ -50,6 +50,13 @@ ul {
     background: linear-gradient(rgba(255, 255, 255, 0.09), transparent), rgba(28, 25, 23, 0.8);
     backdrop-filter: blur(18px) saturate(135%);
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: transform 0.26s ease, opacity 0.2s ease;
+}
+
+.navbar.is-hidden:not(:has(:focus-visible)) {
+    transform: translateY(calc(-100% - 1rem));
+    opacity: 0;
+    pointer-events: none;
 }
 
 .navbar .container {
@@ -438,6 +445,7 @@ h2 {
         animation: none;
     }
 
+    .navbar,
     .nav-links a::after,
     .hero-link,
     .back-to-top,

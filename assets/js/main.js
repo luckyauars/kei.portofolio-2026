@@ -1,13 +1,25 @@
 const motionAllowed = window.matchMedia('(prefers-reduced-motion: no-preference)');
-
+const navbar = document.querySelector('.navbar');
 const backToTop = document.querySelector('.back-to-top');
-function updateBackToTop() {
-    backToTop.classList.toggle('is-visible', window.scrollY > 0);
+let lastScrollY = Math.max(0, window.scrollY);
+
+function updateScrollControls() {
+    const scrollY = Math.max(0, window.scrollY);
+    const movement = scrollY - lastScrollY;
+    backToTop.classList.toggle('is-visible', scrollY > 0);
+
+    if (scrollY <= 12) {
+        navbar.classList.remove('is-hidden');
+        lastScrollY = scrollY;
+    } else if (Math.abs(movement) >= 6) {
+        navbar.classList.toggle('is-hidden', movement > 0);
+        lastScrollY = scrollY;
+    }
 }
 
-window.addEventListener('scroll', updateBackToTop, { passive: true });
-window.addEventListener('pageshow', updateBackToTop);
-updateBackToTop();
+window.addEventListener('scroll', updateScrollControls, { passive: true });
+window.addEventListener('pageshow', updateScrollControls);
+updateScrollControls();
 
 if (motionAllowed.matches && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
